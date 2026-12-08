@@ -25,6 +25,8 @@
   --text-on-brand: #16191d;
   /* 亮底上做正文色时的深橙：#f26a1b 直接当小字会掉到 2.8:1。 */
   --accent-ink: #a63f0c;
+  /* 数字屏只压一层局部淡光，单位那一小截橙字得再压深一档才过 4.5:1。 */
+  --accent-deep: #7a2c05;
   /* 顶栏对比度令牌（2026-11-06 引入，11-13 随亮色主题改向）。顶栏自带
      近不透明**亮**底，文字背后的亮度与照片无关。最坏情况按底图纯黑算：
      0.94 的白色合成后近白，深字对比度仍在 9:1 以上；--bar-ink-sub 因此
@@ -242,17 +244,30 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
   display: flex; align-items: center; justify-content: center;
   overflow: hidden;
 }
-/* 中心近白、边缘透明：数字有稳定亮底，照片仍看得见。
-   最坏情况（底图纯黑）中心 0.92 白合成后亮度 0.92，深色数字 >15:1。 */
+/* 2026-12-08 需求方：数字后面的照片要看得清。整屏蒙版退到几乎透明，
+   只在文字背后留一圈局部淡光（见 .reel__in::before）—— 之前整屏 0.92
+   的径向白把钢板纹理洗没了，照片细节不该为文字可读性付全屏的代价。 */
 .reel__veil {
-  background: radial-gradient(
-    ellipse 74% 68% at 50% 50%,
-    rgba(245, 246, 248, 0.92) 0%,
-    rgba(245, 246, 248, 0.74) 48%,
-    rgba(245, 246, 248, 0.12) 100%
+  background: linear-gradient(
+    to bottom,
+    rgba(245, 246, 248, 0.03),
+    rgba(245, 246, 248, 0.09)
   );
 }
 .reel__in { position: relative; z-index: 1; text-align: center; padding: 40px 24px; }
+/* 局部淡光：跟着文字盒子走，范围只比字大一圈，边缘渐隐到完全透明。
+   最坏情况（底图纯黑）中心 0.80 白合成后亮度约 0.55，配 --accent-deep
+   仍有 5:1 以上；离开文字盒子照片就是原样。 */
+.reel__in::before {
+  content: ""; position: absolute; inset: -46px -8vw; z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(245, 246, 248, 0.80) 0%,
+    rgba(245, 246, 248, 0.52) 46%,
+    rgba(245, 246, 248, 0) 74%
+  );
+}
 /* 卷轴内容入场（动机=storytelling：先看到数字落定，标签再跟上来）。
    挂在 .js-ready 与 data-revealed 下：JS 没跑时内容照常显示。 */
 .js-ready .reel[data-reveal] .reel__n,
@@ -275,12 +290,12 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
   /* 等宽数字：滚动计数时数字宽度不抖（每次 +1 不再左右跳） */
   font-variant-numeric: tabular-nums;
 }
-.reel__unit { font-size: clamp(1rem, 2.4vw, 1.8rem); font-weight: 700; color: var(--accent-ink); }
+.reel__unit { font-size: clamp(1rem, 2.4vw, 1.8rem); font-weight: 700; color: var(--accent-deep); }
 .reel__label {
   margin-top: 10px; font-size: clamp(0.9rem, 1.6vw, 1.15rem);
   letter-spacing: 0.24em; text-transform: uppercase;
-  /* 落在中心近白蒙版上，用深灰正文色；不再靠白字压黑照片碰运气。 */
-  color: var(--text-muted);
+  /* 淡光比上一版薄，muted 深灰在这里会掉到 4.5:1 以下，压回正文色。 */
+  color: var(--text);
 }
 
 /* ---------------------------------------------------------------- 区块 */
@@ -368,10 +383,14 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 .photorow__head .muted { margin-bottom: 0; }
 .photorow__n { font-size: 0.8rem; color: var(--text-muted); white-space: nowrap; }
 
-/* 按钮只是图片的放大入口，不是卡片：无底无框，光标提示可放大。 */
+/* 按钮只是图片的放大入口，不是卡片：无底无框，光标提示可放大。
+   2026-12-08 需求方要"每个照片尺寸一样"：等大图块的定比放在按钮上，
+   height 仍留 auto —— 用 aspect-ratio 而不是写死高度，窄屏才不会把图撑破。
+   图片仍点开放大看原图，网格里被 cover 裁掉的部分不丢。 */
 .photorow__zoom {
   display: grid; align-content: start; justify-items: stretch;
-  width: 100%; height: auto; margin: 0; padding: 0;
+  width: 100%; height: auto; aspect-ratio: 4 / 3; margin: 0; padding: 0;
+  overflow: hidden;
   background: none; border: 0; color: inherit; font: inherit;
   text-align: left; cursor: zoom-in;
 }
@@ -384,20 +403,13 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 }
 .photorow__shot { min-width: 0; margin: 0; }
 
-/* 图片：按落盘比例整张显示，不裁切。
-   懒加载且尚未解码的 img 没有内在尺寸，Chrome 会把盒子算成 0×0；图陆续到达
-   会让 #photos 突然长高约 2300px，连带把 About 与厂门图推走。min-width 用
-   每张图自己的落盘宽度 --ph-w 给出确定下限，配合 img 的 width/height，
-   浏览器在解码前就能按原比例留好位置。 */
-.photorow__shot figcaption {
-  max-width: 100%; margin: 0;
-  font-size: 0.82rem; color: var(--text-muted);
-  padding: 10px 0 0;
-}
+/* 等大图块：图片铺满 4:3 的按钮盒子，居中裁切；点开仍看完整原图。
+   min-width 仍用每张图自己的 --ph-w：解码前按钮有 aspect-ratio 已经不塌，
+   但保留这道下限可让老浏览器 / 极端窄列下也不出现 0×0 的闪跳。 */
 .photorow__feature .photorow__zoom img {
-  width: auto; max-width: 100%; height: auto; max-height: 68svh;
-  min-width: min(100%, var(--ph-w, 900px)); object-position: left center;
-  object-fit: contain; display: block;
+  width: 100%; height: 100%;
+  min-width: min(100%, var(--ph-w, 900px)); object-position: center;
+  object-fit: cover; display: block;
 }
 
 /* 加工能力：无卡片，靠文字分组与留白 */
