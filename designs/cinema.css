@@ -606,13 +606,6 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 .insdetail p { color: var(--text); font-size: 0.95rem; margin-bottom: 8px; }
 .insdetail ul { padding-left: 1.2em; list-style: disc; }
 .insdetail li { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 6px; }
-.insbasis {
-  margin-top: 18px; padding: 12px 14px;
-  border-left: 2px solid var(--accent); background: var(--surface);
-  font-size: 0.82rem; color: var(--text-muted);
-}
-.insbasis b { color: var(--text); }
-
 @media (max-width: 560px) {
   .inslist__item { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .instag { grid-row: auto; justify-self: start; }

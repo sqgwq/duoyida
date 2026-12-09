@@ -347,7 +347,6 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
 }
 .map { margin: 0; border: 1px solid var(--border); background: var(--surface); }
 .map img { width: 100%; }
-.map figcaption { padding: 9px 12px; font-size: var(--fs-xs); color: var(--text-muted); border-top: 1px solid var(--border); }
 
 /* 联系 */
 .contact { display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); }
@@ -478,13 +477,6 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
 .insight__body p { font-size: var(--fs-sm); color: var(--text-muted); }
 .insight__body ul { margin: 0; padding-left: 1.2em; list-style: disc; }
 .insight__body li { font-size: var(--fs-sm); color: var(--text-muted); margin-bottom: 5px; }
-.insight__basis {
-  margin-top: var(--space-md); padding: 10px 12px;
-  background: var(--brand-soft); font-size: var(--fs-xs) !important;
-  border-left: 2px solid var(--accent);
-}
-.insight__basis b { color: var(--text); }
-
 @media (max-width: 620px) {
   .insight__body { padding-left: 0; }
   .insight__tag { display: none; }        /* 窄屏优先保标题，标签省掉 */

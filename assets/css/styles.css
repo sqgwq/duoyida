@@ -736,16 +736,6 @@ figure { margin: 0; }
   background: var(--surface);
 }
 
-/* 地图是深色位图，图注放在图的**下方**独立条带里，
-   不要压在图上 —— 图上已有空白标注框，再叠字会显得更乱。 */
-.map-frame__cap {
-  padding: var(--space-sm) var(--space-md);
-  border-top: 1px solid var(--border);
-  font-size: var(--fs-xs);
-  color: var(--text-muted);
-  line-height: 1.6;
-}
-
 /* 合作钢厂 / 供应商的 logo 墙。
    每个 logo 图底色不一（有的白底、有的透明），故统一放进白底格子里，
    避免深色皮肤下透明 logo 直接看不见。 */
@@ -1090,13 +1080,5 @@ figure { margin: 0; }
   font-size: var(--fs-sm); color: var(--text-muted);
   margin-bottom: var(--space-2xs);
 }
-.icard__basis {
-  margin-top: var(--space-md); padding: var(--space-xs) var(--space-sm);
-  background: var(--brand-tint); border-left: 2px solid var(--accent);
-  font-size: var(--fs-xs) !important;
-  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-}
-.icard__basis b { color: var(--text); }
-
 @media (max-width: 980px) { .igrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .igrid { grid-template-columns: minmax(0, 1fr); } }

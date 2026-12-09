@@ -117,7 +117,6 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
 .toc__t { font-family: var(--serif); font-size: 1.24rem; }
 /* 引导点：靠 border-bottom 虚线，不用字符点阵（避免转义与断行问题） */
 .toc__dot { flex: 1; border-bottom: 1px dotted var(--border-strong); transform: translateY(-4px); }
-.toc__foot { margin-top: 26px; font-size: 0.82rem; color: var(--text-muted); }
 
 /* ---------------------------------------------------------------- 章节 */
 .chap { padding: var(--space-xl) 0; background: var(--bg); }
@@ -237,7 +236,6 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
 .regions { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
 .regions li { padding: 8px 16px; border: 1px solid var(--border-strong); font-size: 0.88rem; font-weight: 600; }
 .mapfig { margin: 0; border: 1px solid var(--border); background: var(--surface); }
-.mapfig figcaption { padding: 9px 12px; font-size: 0.76rem; color: var(--text-muted); border-top: 1px solid var(--border); }
 
 /* 联系 */
 .cblock { display: grid; gap: 26px; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); margin-top: var(--space-md); }
@@ -354,9 +352,3 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
   color: var(--text-muted); font-size: 0.94rem;
   line-height: 1.8; margin-bottom: 6px;
 }
-.ins__basis {
-  margin-top: 18px; padding: 10px 14px;
-  border-left: 2px solid var(--accent); background: var(--bg-2);
-  font-size: 0.8rem; color: var(--text-muted); max-width: 68ch;
-}
-.ins__basis b { color: var(--text); }
