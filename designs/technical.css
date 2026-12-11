@@ -178,10 +178,6 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
   padding: 2px 7px; white-space: nowrap;
 }
 .spec__note { color: var(--text-muted); font-size: var(--fs-sm); }
-.spec__foot {
-  margin-top: 10px; font-size: var(--fs-xs); color: var(--text-muted);
-  border-left: 3px solid var(--accent); padding-left: 10px;
-}
 .spec--wide tbody th { width: 30%; }
 .spec--wide tbody td { color: var(--text-muted); font-size: var(--fs-sm); }
 

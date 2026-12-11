@@ -24,7 +24,7 @@
       label: '配色',
       // 第一项即默认值（默认不写属性）
       options: [
-        { value: 'steel', label: '钢蓝', desc: '取自宣传册品牌色' },
+        { value: 'steel', label: '钢蓝', desc: '公司品牌色' },
         { value: 'slate', label: '石板灰', desc: 'shadcn slate' },
         { value: 'stone', label: '暖石灰', desc: 'shadcn stone' },
         { value: 'navy', label: '深钢蓝', desc: '更深的品牌蓝' }

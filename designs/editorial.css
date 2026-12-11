@@ -164,10 +164,6 @@ ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
   border-bottom: 1px solid var(--border);
 }
 .para { color: var(--text-muted); font-size: 0.95rem; max-width: 70ch; margin-top: 14px; }
-.cap-note {
-  margin-top: 12px; font-size: 0.82rem; color: var(--text-muted);
-  border-left: 2px solid var(--accent); padding-left: 12px;
-}
 
 /* 优势网格。px 下限统一包 min(Npx, 100%)，理由见 cinema.css 的 4.25 注释。 */
 .advgrid { margin-top: var(--space-lg); display: grid; gap: 0; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); }
