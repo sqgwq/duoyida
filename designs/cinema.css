@@ -341,15 +341,11 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
    min(Npx, 100%) 收口，不在此列。 */
 .duo { display: grid; gap: var(--space-lg); grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
 
-/* 关于我们的 5 段简介：编号 + 标题 + 正文，一行一段；窄屏不设 px 下限，不会横滚。 */
-.aboutlist { margin-top: var(--space-lg); }
-.aboutlist li {
-  display: grid; grid-template-columns: 3.2em 1fr; gap: 4px 14px;
-  padding: 18px 0; border-top: 1px solid var(--border);
-}
-.aboutlist__n { font-family: var(--mono); font-size: 0.78rem; color: var(--accent); padding-top: 4px; }
-.aboutlist b { font-size: 1.05rem; }
-.aboutlist p { grid-column: 2; color: var(--text-muted); font-size: 0.95rem; max-width: 70ch; }
+/* 关于我们：客户要求整页宣传册图原样展示，不裁切、不重排文字。
+   width:100% + height:auto 让 1440 与 320 都按原比例缩放，不横向溢出。 */
+/* figure 默认左右 40px margin，320px 下会把图挤到 192px；这里只留上间距。 */
+.aboutpage { margin: var(--space-lg) 0 0; }
+.aboutpage img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
 
 /* 材料墙：大字排铺 */
 .mats { display: grid; gap: 26px 40px; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
